@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Connect - REST API Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 750px; margin: 30px auto; padding: 0 15px; }
+        button { margin: 4px; padding: 8px 12px; cursor: pointer; }
+        input { padding: 6px; margin: 4px 0; }
+        pre { background: #f4f4f4; padding: 12px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h2>Campus Connect – REST API Client</h2>
+
+    <!-- Register Student (POST) -->
+    <h3>Register Student (POST /api/students)</h3>
+    <input type="text" id="name" placeholder="Name (e.g., Priya Patil)">
+    <input type="text" id="dept" placeholder="Department (e.g., MCA)">
+    <input type="number" id="sem" placeholder="Semester" value="1">
+    <button onclick="addStudent()">Register</button>
+
+    <!-- Quick Test Buttons (GET / PUT / DELETE) -->
+    <h3>Test Other Endpoints</h3>
+    <button onclick="callAPI('GET', '/students')">GET All Students</button>
+    <button onclick="callAPI('GET', '/students/101')">GET Student 101</button>
+    <button onclick="updateStudent()">PUT Update Student 101</button>
+    <button onclick="callAPI('DELETE', '/students/102')">DELETE Student 102</button>
+    <button onclick="callAPI('GET', '/courses')">GET Courses</button>
+    <button onclick="callAPI('GET', '/attendance/101')">GET Attendance 101</button>
+    <button onclick="callAPI('GET', '/notices')">GET Notices</button>
+
+    <h3>JSON Response:</h3>
+    <pre id="output">Click a button to see the API response...</pre>
+
+    <script>
+        const BASE_URL = "http://localhost/campus-connect/api";
+
+        async function callAPI(method, endpoint, data = null) {
+            const options = { method, headers: { "Content-Type": "application/json" } };
+            if (data) options.body = JSON.stringify(data);
+
+            const res = await fetch(BASE_URL + endpoint, options);
+            const json = await res.json();
+            document.getElementById("output").textContent = JSON.stringify(json, null, 2);
+        }
+
+        function addStudent() {
+            const name = document.getElementById("name").value;
+            const department = document.getElementById("dept").value;
+            const semester = parseInt(document.getElementById("sem").value);
+            callAPI("POST", "/students", { name, department, semester });
+        }
+
+        function updateStudent() {
+            callAPI("PUT", "/students/101", { name: "Rahul Sharma", semester: 2 });
+        }
+    </script>
+</body>
+</html>
